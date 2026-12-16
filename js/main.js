@@ -247,7 +247,7 @@
   if (logo) {
     logo.onload = function () { logo.classList.add('ua-logo-listo'); };
     logo.alt = 'Corporativo Jurídico UA LEX';
-    logo.src = 'img/logo-ua-lex-sin-fondo.png';
+    logo.src = 'img/logo-ua-lex-sin-fondo.webp';
     if (logo.complete && logo.naturalWidth) logo.classList.add('ua-logo-listo');
   }
 
@@ -256,9 +256,9 @@
   if (!hero || !heroContainer || hero.querySelector('.ua-fullscreen-slider')) return;
 
   var fotos = [
-    ['img/carrusel-balanza.jpg', 'Balanza de la justicia en un despacho jurídico'],
-    ['img/carrusel-contrato.jpg', 'Firma de documentos legales en el despacho'],
-    ['img/carrusel-cuero.jpg', 'Libros jurídicos de consulta profesional']
+    ['img/carrusel-balanza.webp', 'Balanza de la justicia en un despacho jurídico'],
+    ['img/carrusel-contrato.webp', 'Firma de documentos legales en el despacho'],
+    ['img/carrusel-cuero.webp', 'Libros jurídicos de consulta profesional']
   ];
 
   var slider = document.createElement('div');

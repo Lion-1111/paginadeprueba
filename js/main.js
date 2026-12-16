@@ -240,3 +240,46 @@
     initConsultationForm();
   });
 })();
+
+/* UA LEX: logo transparente en barra blanca + carrusel a ancho completo tipo Girtor. Sin poster. */
+(function () {
+  var logo = document.querySelector('.brand-logo');
+  if (logo) {
+    logo.onload = function () { logo.classList.add('ua-logo-listo'); };
+    logo.alt = 'Corporativo Jurídico UA LEX';
+    logo.src = 'img/logo-ua-lex-sin-fondo.png';
+    if (logo.complete && logo.naturalWidth) logo.classList.add('ua-logo-listo');
+  }
+  var fotos = [
+    ['img/carrusel-balanza.jpg', 'Balanza de la justicia en un despacho jurídico', 'Defensa penal con estrategia'],
+    ['img/carrusel-contrato.jpg', 'Firma de documentos legales en el despacho', 'Análisis inicial'],
+    ['img/carrusel-cuero.jpg', 'Libros jurídicos de consulta profesional', 'Acompañamiento profesional']
+  ];
+  var carrusel = document.createElement('div');
+  carrusel.className = 'ua-carousel';
+  carrusel.setAttribute('aria-roledescription', 'carousel');
+  carrusel.setAttribute('aria-label', 'Fotografías de Corporativo Jurídico UA LEX');
+  var pista = document.createElement('div');
+  pista.className = 'ua-carousel-track';
+  fotos.concat(fotos).forEach(function (foto, i) {
+    var figura = document.createElement('figure');
+    figura.className = 'ua-slide';
+    if (i >= fotos.length) figura.setAttribute('aria-hidden', 'true');
+    var imagen = document.createElement('img');
+    imagen.src = foto[0];
+    imagen.alt = i >= fotos.length ? '' : foto[1];
+    imagen.loading = i === 0 ? 'eager' : 'lazy';
+    var pie = document.createElement('figcaption');
+    pie.textContent = foto[2];
+    figura.appendChild(imagen);
+    figura.appendChild(pie);
+    pista.appendChild(figura);
+  });
+  carrusel.appendChild(pista);
+  var poster = document.querySelector('.hero-slider');
+  if (poster) poster.replaceWith(carrusel);
+  else {
+    var hero = document.querySelector('.hero-container');
+    if (hero) hero.appendChild(carrusel);
+  }
+})();

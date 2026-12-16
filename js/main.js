@@ -241,7 +241,7 @@
   });
 })();
 
-/* UA LEX: logo transparente en barra blanca + carrusel a ancho completo tipo Girtor. Sin poster. */
+/* UA LEX: logo transparente en barra blanca + carrusel a pantalla completa tipo Girtor. */
 (function () {
   var logo = document.querySelector('.brand-logo');
   if (logo) {
@@ -250,36 +250,37 @@
     logo.src = 'img/logo-ua-lex-sin-fondo.png';
     if (logo.complete && logo.naturalWidth) logo.classList.add('ua-logo-listo');
   }
+
+  var hero = document.getElementById('hero');
+  var heroContainer = hero ? hero.querySelector('.hero-container') : null;
+  if (!hero || !heroContainer || hero.querySelector('.ua-fullscreen-slider')) return;
+
   var fotos = [
-    ['img/carrusel-balanza.jpg', 'Balanza de la justicia en un despacho jurídico', 'Defensa penal con estrategia'],
-    ['img/carrusel-contrato.jpg', 'Firma de documentos legales en el despacho', 'Análisis inicial'],
-    ['img/carrusel-cuero.jpg', 'Libros jurídicos de consulta profesional', 'Acompañamiento profesional']
+    ['img/carrusel-balanza.jpg', 'Balanza de la justicia en un despacho jurídico'],
+    ['img/carrusel-contrato.jpg', 'Firma de documentos legales en el despacho'],
+    ['img/carrusel-cuero.jpg', 'Libros jurídicos de consulta profesional']
   ];
-  var carrusel = document.createElement('div');
-  carrusel.className = 'ua-carousel';
-  carrusel.setAttribute('aria-roledescription', 'carousel');
-  carrusel.setAttribute('aria-label', 'Fotografías de Corporativo Jurídico UA LEX');
-  var pista = document.createElement('div');
-  pista.className = 'ua-carousel-track';
-  fotos.concat(fotos).forEach(function (foto, i) {
-    var figura = document.createElement('figure');
-    figura.className = 'ua-slide';
-    if (i >= fotos.length) figura.setAttribute('aria-hidden', 'true');
+
+  var slider = document.createElement('div');
+  slider.className = 'hero-slider ua-fullscreen-slider';
+  slider.setAttribute('aria-roledescription', 'carousel');
+  slider.setAttribute('aria-label', 'Fotografías de Corporativo Jurídico UA LEX');
+
+  fotos.forEach(function (foto, i) {
+    var slide = document.createElement('div');
+    slide.className = 'hero-slide' + (i === 0 ? ' is-active' : '');
     var imagen = document.createElement('img');
     imagen.src = foto[0];
-    imagen.alt = i >= fotos.length ? '' : foto[1];
+    imagen.alt = foto[1];
     imagen.loading = i === 0 ? 'eager' : 'lazy';
-    var pie = document.createElement('figcaption');
-    pie.textContent = foto[2];
-    figura.appendChild(imagen);
-    figura.appendChild(pie);
-    pista.appendChild(figura);
+    slide.appendChild(imagen);
+    slider.appendChild(slide);
   });
-  carrusel.appendChild(pista);
-  var poster = document.querySelector('.hero-slider');
-  if (poster) poster.replaceWith(carrusel);
-  else {
-    var hero = document.querySelector('.hero-container');
-    if (hero) hero.appendChild(carrusel);
-  }
+
+  var vignette = document.createElement('div');
+  vignette.className = 'hero-vignette ua-fullscreen-vignette';
+  vignette.setAttribute('aria-hidden', 'true');
+
+  hero.insertBefore(slider, heroContainer);
+  hero.insertBefore(vignette, heroContainer);
 })();

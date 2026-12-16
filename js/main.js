@@ -1,7 +1,7 @@
 (function () {
   'use strict';
 
-  var WHATSAPP_NUMBER = '5212351059886';
+  var WHATSAPP_NUMBER = '527716666184';
 
   /**
    * Controla la barra de navegación al hacer scroll y el indicador de progreso.
@@ -176,7 +176,7 @@
 
       var nombre = nombreInput ? nombreInput.value.trim() : '';
       var telefono = telefonoInput ? telefonoInput.value.trim() : '';
-      var asunto = asuntoInput ? asuntoInput.value.trim() : 'Derecho Civil';
+      var asunto = asuntoInput ? asuntoInput.value.trim() : 'Derecho Penal';
       var mensaje = mensajeInput ? mensajeInput.value.trim() : '';
 
       if (!nombre) {
@@ -201,7 +201,7 @@
       }
 
       var lines = [
-        'Hola Lic. César David Oroztico, solicito una orientación legal.',
+        'Hola, solicito una orientación penal con Corporativo Jurídico UA LEX.',
         '',
         '*Nombre:* ' + nombre,
         '*Teléfono:* ' + telefono,

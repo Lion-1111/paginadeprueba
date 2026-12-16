@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Oroztico & Hernández Abogados — Sistema Visual Editorial (Demo)
+   Corporativo Jurídico UA LEX — Página de prueba
    Paleta: Negro (#0a0a0a / #121212), Blanco (#ffffff / #f9f7f2)
    y Café Tipo Dorado (#7b5b26 / #b5914b / #d8c08e).
    Tipografía: Montserrat (encabezados y controles) + Lato (cuerpo editorial).
@@ -1249,4 +1249,76 @@ section[id] {
     transition: none;
     animation: none;
   }
+}
+
+/* Corporativo Jurídico UA LEX: fotos completas del despacho en la página de prueba */
+.brand-logo {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 1px solid rgba(216, 192, 142, 0.75);
+  flex: 0 0 auto;
+}
+.brand-logo--footer { width: 54px; height: 54px; }
+.hero-section {
+  min-height: auto;
+  background:
+    radial-gradient(circle at 86% 12%, rgba(181, 145, 75, 0.22), transparent 34%),
+    linear-gradient(135deg, #090909 0%, #151515 58%, #0a0a0a 100%);
+}
+.hero-container {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(320px, 0.95fr);
+  align-items: center;
+  gap: clamp(34px, 6vw, 76px);
+  padding-top: 64px;
+  padding-bottom: 76px;
+}
+.hero-content { max-width: 680px; }
+.hero-slider {
+  position: relative;
+  inset: auto;
+  width: min(100%, 560px);
+  aspect-ratio: 1 / 1;
+  justify-self: end;
+  overflow: hidden;
+  border: 1px solid rgba(216, 192, 142, 0.62);
+  border-radius: 18px;
+  background: #111;
+  box-shadow: 0 34px 90px rgba(0, 0, 0, 0.52), 0 0 0 8px rgba(181, 145, 75, 0.07);
+}
+.hero-slide img { object-fit: cover; }
+.firm-photo {
+  max-width: 720px;
+  margin: 42px auto 0;
+}
+.firm-photo img {
+  width: 100%;
+  border: 1px solid rgba(123, 91, 38, 0.35);
+  border-radius: 16px;
+  box-shadow: 0 24px 60px rgba(20, 20, 20, 0.18);
+}
+.firm-photo figcaption {
+  margin-top: 14px;
+  color: var(--ink-muted);
+  font-size: 0.95rem;
+  text-align: center;
+}
+@media (max-width: 900px) {
+  .hero-container {
+    grid-template-columns: 1fr;
+    padding-top: 42px;
+    padding-bottom: 58px;
+  }
+  .hero-slider {
+    justify-self: center;
+    width: min(100%, 560px);
+  }
+}
+@media (max-width: 560px) {
+  .brand-logo { width: 42px; height: 42px; }
+  .nav-brand .firm { font-size: 12px; white-space: normal; }
+  .nav-brand .tagline { font-size: 8px; }
+  .hero-slider { border-radius: 12px; }
 }

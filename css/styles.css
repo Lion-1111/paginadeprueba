@@ -1449,3 +1449,10 @@ section[id] {
   .ua-fullscreen-slider .hero-slide{transition:none!important}
   .ua-fullscreen-slider .hero-slide img{transform:none!important}
 }
+
+/* UA LEX: logo sin marco, que no se vea como foto pegada */
+.brand-logo,.brand-logo--footer{border:0!important;outline:0!important;box-shadow:none!important;background:transparent!important}
+
+/* UA LEX: aire arriba y abajo del logo en la barra blanca */
+.brand-logo{height:56px!important;max-width:210px!important}
+@media(max-width:560px){.brand-logo{height:46px!important;max-width:190px!important}}

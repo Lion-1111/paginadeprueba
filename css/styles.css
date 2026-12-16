@@ -1353,3 +1353,14 @@ section[id] {
 .menu-btn{color:#191919!important;border-color:rgba(20,20,20,.25)!important;background:#ffffff!important}
 @media(max-width:900px){.nav-links{background:#ffffff!important;border-top:1px solid rgba(20,20,20,.08);box-shadow:0 24px 40px rgba(0,0,0,.16)}}
 @media(max-width:560px){.brand-logo{height:48px!important;max-width:62vw}.nav-inner{padding-top:8px!important;padding-bottom:8px!important}}
+
+/* UA LEX: ajuste fino barra blanca */
+.nav-brand{display:none!important}
+.brand-logo{height:68px!important}
+.site-nav button{color:#191919!important}
+@media(max-width:560px){.brand-logo{height:54px!important}}
+
+
+
+
+

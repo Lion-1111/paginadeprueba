@@ -1456,3 +1456,8 @@ section[id] {
 /* UA LEX: aire arriba y abajo del logo en la barra blanca */
 .brand-logo{height:56px!important;max-width:210px!important}
 @media(max-width:560px){.brand-logo{height:46px!important;max-width:190px!important}}
+
+/* UA LEX: fondo mas claro, texto legible */
+.ua-fullscreen-vignette{background:linear-gradient(90deg,rgba(7,8,10,.68) 0%,rgba(7,8,10,.5) 42%,rgba(7,8,10,.22) 72%,rgba(7,8,10,.08) 100%)!important}
+.hero-title,.hero-sync-item,.hero-eyebrow,.hero-alcance-badge{text-shadow:0 2px 14px rgba(0,0,0,.65)}
+@media(max-width:860px){.ua-fullscreen-vignette{background:linear-gradient(180deg,rgba(7,8,10,.42) 0%,rgba(7,8,10,.62) 58%,rgba(7,8,10,.78) 100%)!important}}
